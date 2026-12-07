@@ -1,16 +1,21 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('#site-nav');
+const menuLabel = menuToggle?.querySelector('.sr-only');
+
+function setMenuOpen(isOpen) {
+  menuToggle?.setAttribute('aria-expanded', String(isOpen));
+  if (menuLabel) menuLabel.textContent = isOpen ? 'Close navigation' : 'Open navigation';
+  siteNav?.classList.toggle('is-open', isOpen);
+}
 
 menuToggle?.addEventListener('click', () => {
   const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  siteNav?.classList.toggle('is-open', !isOpen);
+  setMenuOpen(!isOpen);
 });
 
 siteNav?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    siteNav.classList.remove('is-open');
+    setMenuOpen(false);
   });
 });
 
@@ -52,8 +57,7 @@ contactForm?.addEventListener('submit', (event) => {
     body: JSON.stringify(payload)
   })
     .then(() => {
-      status.textContent = 'Your message was sent for delivery.';
-      contactForm.reset();
+      status.textContent = 'Your message request was sent, but delivery could not be confirmed. If needed, contact me through a professional profile.';
     })
     .catch(() => {
       status.textContent = 'We could not send your message. Please try again or contact me through a professional profile.';
